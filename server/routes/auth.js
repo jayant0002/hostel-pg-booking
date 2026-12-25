@@ -2,11 +2,14 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
-const User = require('../models/User');
-const { sendEmail, emailTemplates } = require('../config/email');
+const { OAuth2Client } = require('google-auth-library');
 require('dotenv').config();
 
+const User = require('../models/User');
+const { sendEmail, emailTemplates } = require('../config/email');
+
 const router = express.Router();
+const googleClient = new OAuth2Client();
 
 // Register
 router.post('/register', async (req, res) => {
@@ -59,6 +62,59 @@ router.post('/login', async (req, res) => {
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) return res.status(400).json({ msg: 'Invalid credentials' });
+
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+
+    res.json({
+      token,
+      user: { id: user.id, name: user.name, email: user.email, role: user.role }
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Server error');
+  }
+});
+
+// Google OAuth login
+router.post('/google', async (req, res) => {
+  const { credential } = req.body;
+  const clientId = process.env.GOOGLE_CLIENT_ID;
+
+  if (!credential) return res.status(400).json({ msg: 'Google credential is required' });
+  if (!clientId) {
+    console.error('Google login is unavailable: GOOGLE_CLIENT_ID is not configured');
+    return res.status(500).json({ msg: 'Google login is not configured' });
+  }
+
+  let payload;
+  try {
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: clientId
+    });
+    payload = ticket.getPayload();
+  } catch (err) {
+    return res.status(401).json({ msg: 'Invalid Google credential' });
+  }
+
+  if (!payload || !payload.sub || !payload.email || payload.email_verified !== true) {
+    return res.status(401).json({ msg: 'Google account must have a verified email address' });
+  }
+
+  try {
+    const email = payload.email.toLowerCase();
+    const password = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);
+    const [user] = await User.findOrCreate({
+      where: { email },
+      defaults: {
+        name: payload.name || email.split('@')[0],
+        email,
+        password,
+        role: 'tenant',
+        profilePhoto: payload.picture || null,
+        isVerified: true
+      }
+    });
 
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 

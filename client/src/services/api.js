@@ -22,6 +22,9 @@ export const registerUser = (formData) => API.post("/auth/register", formData);
 // Login user
 export const loginUser = (formData) => API.post("/auth/login", formData);
 
+// Login with a Google ID credential
+export const googleLogin = (credential) => API.post("/auth/google", { credential });
+
 // Request a password reset email
 export const forgotPassword = (formData) => API.post("/auth/forgot-password", formData);
 

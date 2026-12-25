@@ -39,6 +39,10 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
 
+## Google OAuth configuration
+
+Set `REACT_APP_GOOGLE_CLIENT_ID` in the frontend build environment and `GOOGLE_CLIENT_ID` in the backend environment to the same Google OAuth web client ID. Add the frontend origins (including the local development origin and deployed Vercel origin) to the OAuth client's authorized JavaScript origins. Do not place a Google client secret in the frontend.
+
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
