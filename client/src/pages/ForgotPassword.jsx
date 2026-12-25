@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { forgotPassword } from '../services/api';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -15,9 +15,7 @@ const ForgotPassword = () => {
     setMessage('');
 
     try {
-      const response = await axios.post('https://hostel-pg-booking.onrender.com/api/auth/forgot-password', {
-        email
-      });
+      const response = await forgotPassword({ email });
 
       setMessage(response.data.msg);
       setEmail('');

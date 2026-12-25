@@ -22,6 +22,9 @@ export const registerUser = (formData) => API.post("/auth/register", formData);
 // Login user
 export const loginUser = (formData) => API.post("/auth/login", formData);
 
+// Request a password reset email
+export const forgotPassword = (formData) => API.post("/auth/forgot-password", formData);
+
 // (optional) Example: fetch current user profile
 export const getProfile = () => API.get("/auth/profile");
 

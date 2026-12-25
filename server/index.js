@@ -11,7 +11,18 @@ const app = express();
 const server = http.createServer(app);
 const io = initializeSocket(server);
 
-app.use(cors());
+const corsOptions = {
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:3000',
+    'https://hostel-pg-booking-nu.vercel.app',
+    process.env.CLIENT_URL
+  ].filter(Boolean),
+  credentials: true
+};
+
+app.options('*', cors(corsOptions));
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // 🔹 Serve uploads (profile photos, property images)
