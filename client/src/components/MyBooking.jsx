@@ -10,7 +10,7 @@ export default function MyBookings() {
   const fetchBookings = async () => {
     const token = localStorage.getItem("token");
 
-    const res = await fetch("http://localhost:5000/api/booking/my", {
+    const res = await fetch("https://hostel-pg-booking.onrender.com/api/booking/my", {
       headers: { Authorization: `Bearer ${token}` }
     });
 

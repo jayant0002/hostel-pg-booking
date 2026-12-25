@@ -10,7 +10,7 @@ export default function OwnerBookings() {
   const loadBookings = async () => {
     const token = localStorage.getItem("token");
 
-    const res = await fetch("http://localhost:5000/api/booking/owner", {
+    const res = await fetch("https://hostel-pg-booking.onrender.com/api/booking/owner", {
       headers: { Authorization: `Bearer ${token}` }
     });
 
@@ -22,7 +22,7 @@ export default function OwnerBookings() {
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-      `http://localhost:5000/api/booking/${action}/${id}`,
+      `https://hostel-pg-booking.onrender.com/api/booking/${action}/${id}`,
       {
         method: "PUT",
         headers: { Authorization: `Bearer ${token}` }

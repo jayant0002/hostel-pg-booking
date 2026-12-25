@@ -12,7 +12,7 @@ const PropertyManagement = () => {
 
   const fetchProperties = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/properties', {
+      const response = await axios.get('https://hostel-pg-booking.onrender.com/api/admin/properties', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setProperties(response.data);
@@ -27,7 +27,7 @@ const PropertyManagement = () => {
   const handleStatusChange = async (propertyId, newStatus) => {
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/admin/properties/${propertyId}/status`,
+        `https://hostel-pg-booking.onrender.com/api/admin/properties/${propertyId}/status`,
         { status: newStatus },
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
       );
@@ -44,7 +44,7 @@ const PropertyManagement = () => {
     if (!window.confirm('Are you sure you want to delete this property?')) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/admin/properties/${propertyId}`, {
+      await axios.delete(`https://hostel-pg-booking.onrender.com/api/admin/properties/${propertyId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setProperties(properties.filter(property => property.id !== propertyId));

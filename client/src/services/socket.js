@@ -7,7 +7,7 @@ class SocketService {
   }
 
   connect(token) {
-    this.socket = io('http://localhost:5000', {
+    this.socket = io('https://hostel-pg-booking.onrender.com', {
       auth: {
         token: token
       }

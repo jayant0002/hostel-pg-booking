@@ -2,7 +2,7 @@ import axios from "axios";
 
 // 🔹 Base API setup
 const API = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || "http://localhost:5000/api",
+  baseURL: process.env.REACT_APP_API_URL || "https://hostel-pg-booking.onrender.com/api",
 });
 
 // 🔹 Attach token (if available) to every request

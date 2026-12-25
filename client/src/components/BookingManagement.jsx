@@ -12,7 +12,7 @@ const BookingManagement = () => {
 
   const fetchBookings = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/bookings', {
+      const response = await axios.get('https://hostel-pg-booking.onrender.com/api/admin/bookings', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setBookings(response.data);
@@ -27,7 +27,7 @@ const BookingManagement = () => {
   const handleStatusChange = async (bookingId, newStatus) => {
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/admin/bookings/${bookingId}/status`,
+        `https://hostel-pg-booking.onrender.com/api/admin/bookings/${bookingId}/status`,
         { status: newStatus },
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
       );
@@ -44,7 +44,7 @@ const BookingManagement = () => {
     if (!window.confirm('Are you sure you want to delete this booking?')) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/admin/bookings/${bookingId}`, {
+      await axios.delete(`https://hostel-pg-booking.onrender.com/api/admin/bookings/${bookingId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setBookings(bookings.filter(booking => booking.id !== bookingId));

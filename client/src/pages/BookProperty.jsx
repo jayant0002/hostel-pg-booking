@@ -45,7 +45,7 @@ function BookProperty() {
       setUser(JSON.parse(userData));
     }
 
-    axios.get("http://localhost:5000/api/payment/mode")
+    axios.get("https://hostel-pg-booking.onrender.com/api/payment/mode")
       .then(({ data }) => {
         if (typeof data.demoMode !== "boolean") {
           throw new Error("The payment mode response was invalid.");
@@ -60,7 +60,7 @@ function BookProperty() {
 
   const fetchPropertyDetails = async (id) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/property/${id}`);
+      const response = await axios.get(`https://hostel-pg-booking.onrender.com/api/property/${id}`);
       setProperty(response.data);
     } catch (err) {
       console.error('Error fetching property details:', err);
@@ -72,7 +72,7 @@ function BookProperty() {
     setError("");
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/payment/verify",
+        "https://hostel-pg-booking.onrender.com/api/payment/verify",
         paymentResponse,
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
       );
@@ -101,7 +101,7 @@ function BookProperty() {
 
       if (demoMode) {
         const { data } = await axios.post(
-          "http://localhost:5000/api/payment/demo",
+          "https://hostel-pg-booking.onrender.com/api/payment/demo",
           { propertyId, checkInDate, checkOutDate, roomSharing },
           { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
         );
@@ -115,7 +115,7 @@ function BookProperty() {
       }
 
       const { data: order } = await axios.post(
-        "http://localhost:5000/api/payment/create-order",
+        "https://hostel-pg-booking.onrender.com/api/payment/create-order",
         {
           propertyId,
           checkInDate,

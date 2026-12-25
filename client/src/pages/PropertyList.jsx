@@ -18,7 +18,7 @@ function PropertyList() {
   const [selectedProperty, setSelectedProperty] = useState(null);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/property/all")
+    axios.get("https://hostel-pg-booking.onrender.com/api/property/all")
       .then(res => {
         setProperties(res.data);
         setLoading(false);
@@ -36,7 +36,7 @@ function PropertyList() {
     
     for (const property of propertiesList) {
       try {
-        const response = await axios.get(`http://localhost:5000/api/review/summary/${property.id}`);
+        const response = await axios.get(`https://hostel-pg-booking.onrender.com/api/review/summary/${property.id}`);
         ratingsData[property.id] = response.data;
       } catch (error) {
         ratingsData[property.id] = { averageRating: 0, totalReviews: 0 };

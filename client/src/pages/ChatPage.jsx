@@ -27,7 +27,7 @@ const ChatPage = () => {
 
   const fetchPropertyOwner = async (propertyId) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/chat/property-owner/${propertyId}`, {
+      const response = await axios.get(`https://hostel-pg-booking.onrender.com/api/chat/property-owner/${propertyId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       

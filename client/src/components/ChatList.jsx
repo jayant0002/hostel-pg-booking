@@ -16,7 +16,7 @@ const ChatList = ({ currentUser }) => {
   const fetchConversations = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('http://localhost:5000/api/chat/conversations', {
+      const response = await axios.get('https://hostel-pg-booking.onrender.com/api/chat/conversations', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setConversations(response.data);
@@ -29,7 +29,7 @@ const ChatList = ({ currentUser }) => {
 
   const fetchUnreadCount = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/chat/unread-count', {
+      const response = await axios.get('https://hostel-pg-booking.onrender.com/api/chat/unread-count', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setUnreadCount(response.data.unreadCount);

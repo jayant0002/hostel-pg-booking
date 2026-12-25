@@ -8,7 +8,7 @@ export default function BookNow({ propertyId }) {
     const token = localStorage.getItem("token");
     if (!token) return alert("Please login first!");
 
-    const res = await fetch("http://localhost:5000/api/booking/create", {
+    const res = await fetch("https://hostel-pg-booking.onrender.com/api/booking/create", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

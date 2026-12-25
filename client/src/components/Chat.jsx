@@ -30,7 +30,7 @@ const Chat = ({ propertyId, otherUser, currentUser, onClose }) => {
     try {
       setLoading(true);
       const response = await axios.get(
-        `http://localhost:5000/api/chat/messages/${propertyId}/${otherUser.id}`,
+        `https://hostel-pg-booking.onrender.com/api/chat/messages/${propertyId}/${otherUser.id}`,
         {
           headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
         }

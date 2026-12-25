@@ -12,7 +12,7 @@ const UserManagement = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/admin/users', {
+      const response = await axios.get('https://hostel-pg-booking.onrender.com/api/admin/users', {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setUsers(response.data);
@@ -28,7 +28,7 @@ const UserManagement = () => {
     if (!window.confirm('Are you sure you want to delete this user?')) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/admin/users/${userId}`, {
+      await axios.delete(`https://hostel-pg-booking.onrender.com/api/admin/users/${userId}`, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setUsers(users.filter(user => user.id !== userId));
@@ -41,7 +41,7 @@ const UserManagement = () => {
   const handleRoleChange = async (userId, newRole) => {
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/admin/users/${userId}/role`,
+        `https://hostel-pg-booking.onrender.com/api/admin/users/${userId}/role`,
         { role: newRole },
         { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } }
       );
